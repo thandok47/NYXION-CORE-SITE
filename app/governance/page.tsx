@@ -1,45 +1,61 @@
 export default function Governance() {
   return (
-    <main className="min-h-screen bg-gray-900 text-white px-6 py-16">
-      <header className="max-w-4xl mx-auto text-center mb-12">
+    <main className="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black text-white px-6 py-16">
+      {/* Header */}
+      <section className="text-center mb-12">
         <h1 className="text-5xl font-extrabold">Governance</h1>
-        <p className="text-gray-300 mt-4">
-          NYXION CORE governance ensures resilience, accountability, and compliance across all prototypes and services.
+        <p className="mt-4 text-xl text-gray-400">
+          NYXION CORE establishes strong governance, compliance, and legal frameworks to ensure resilience and trust.
         </p>
-      </header>
-
-      <section className="max-w-6xl mx-auto mb-16">
-        <h2 className="text-3xl font-bold text-indigo-400 mb-8">Compliance Framework</h2>
-        <p className="text-gray-300 mb-6">
-          Our governance framework integrates operational playbooks, security policies, and legal documentation into one cohesive system.
-        </p>
-        <div className="grid md:grid-cols-3 gap-6">
-          <GovernanceCard title="Playbooks" desc="Operational guides for incident response, IDS integration, and secure architecture." link="/playbooks" />
-          <GovernanceCard title="Policies" desc="Governance rules covering password policy, MFA, and compliance standards." link="/policies" />
-          <GovernanceCard title="Legal" desc="Terms & Conditions, Privacy Policy, and compliance placeholders." link="/legal" />
-        </div>
       </section>
 
-      <section className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold text-indigo-400 mb-8">Why Governance Matters</h2>
-        <ul className="list-disc list-inside text-gray-300 space-y-2">
-          <li>Demonstrates accountability and compliance readiness.</li>
-          <li>Provides recruiters and clients with confidence in NYXION CORE’s maturity.</li>
-          <li>Ensures operational resilience through documented frameworks.</li>
-          <li>Aligns with industry standards and regulatory requirements.</li>
-        </ul>
+      {/* Governance Grid */}
+      <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <GovernanceCard
+          title="Policies"
+          desc="Operational policies guiding security, compliance, and resilience."
+          link="/governance/policies"
+        />
+        <GovernanceCard
+          title="Playbooks"
+          desc="Incident response and workflow playbooks for enterprises."
+          link="/governance/playbooks"
+        />
+        <GovernanceCard
+          title="Legal Framework"
+          desc="Contracts, compliance standards, and regulatory alignment."
+          link="/governance/legal"
+        />
+        <GovernanceCard
+          title="Risk Management"
+          desc="Strategies for identifying, mitigating, and monitoring risks."
+          link="/governance/risk"
+        />
+        <GovernanceCard
+          title="Audit & Oversight"
+          desc="Independent reviews and accountability mechanisms."
+          link="/governance/audit"
+        />
       </section>
     </main>
   )
 }
 
-// Reusable GovernanceCard component
-function GovernanceCard({ title, desc, link }) {
+// ✅ Typed reusable GovernanceCard component
+type GovernanceCardProps = {
+  title: string
+  desc: string
+  link: string
+}
+
+function GovernanceCard({ title, desc, link }: GovernanceCardProps) {
   return (
-    <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
-      <h3 className="text-xl font-bold text-indigo-300 mb-2">{title}</h3>
+    <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:scale-105 transition transform duration-300">
+      <h3 className="text-2xl font-bold text-indigo-400 mb-2">{title}</h3>
       <p className="text-gray-300 mb-4">{desc}</p>
-      <a href={link} className="text-indigo-400 hover:text-indigo-200">Explore →</a>
+      <a href={link} className="text-indigo-400 hover:text-indigo-200">
+        Learn more →
+      </a>
     </div>
   )
 }
